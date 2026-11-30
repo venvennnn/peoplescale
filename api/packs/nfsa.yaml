@@ -1,0 +1,8 @@
+id: nfsa
+name: Ration (NFSA)
+entitlement:
+  PHH: { per_person_kg: 5 }
+  AAY: { per_household_kg: 35 }
+short_threshold: 0.10
+chain: [household, fair_price_shop, depot, block, district]
+claim_source: epos_log

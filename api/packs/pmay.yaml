@@ -1,0 +1,7 @@
+id: pmay
+name: PMAY-G instalment
+entitlement:
+  instalment: { compare: released_vs_received }
+short_threshold: 0.10
+chain: [household, gram_panchayat, block, district]
+claim_source: pfms_release

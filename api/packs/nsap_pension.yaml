@@ -1,0 +1,8 @@
+id: nsap_pension
+name: NSAP pension
+# The pension amount is set by the state. Do not invent a rupee figure.
+entitlement:
+  amount: "[STATE_AMOUNT]"
+short_threshold: 0.10
+chain: [household, bank_mitra, block, district]
+claim_source: bank_credit
