@@ -70,6 +70,34 @@ def test_phrasings(text, members, received, excuse, card):
         assert got.received_full is True
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "चार लोगों का कार्ड है पर डीलर ने सिर्फ बारह तेरह किलो दिया और बोला बाकी अगले महीने",
+        "चार लोगों का कार्ड है पर डीलर ने सिर्फ 12 13 किलो दिया और बोला बाकी अगले महीने",
+        "4 लोगों का कार्ड है डीलर ने सिर्फ 12 से 13 किलो दिया बाकी अगले महीने",
+        "chaar logon ka card hai dealer ne sirf barah terah kilo diya baaki agle mahine",
+    ],
+)
+def test_spoken_ranges_without_a_hyphen(text):
+    got = _parse(text)
+    assert got.members == 4
+    assert got.received_kg == (12, 13)
+    assert got.excuse == "deferred_stock"
+
+
+def test_unrelated_space_separated_numbers_stay_a_point():
+    got = _parse("4 20 किलो मिला")
+    assert got.received_kg == (20, 20)
+
+
+def test_poora_with_words_before_mila():
+    got = _parse("हमें पूरा 20 किलो मिला")
+    assert got.received_full is True
+    assert got.received_kg == (20, 20)
+    assert got.excuse == "none"
+
+
 def test_forged_evidence_is_dropped():
     forged = RationExtraction(
         card_type="PHH",
