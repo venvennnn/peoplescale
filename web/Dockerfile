@@ -1,7 +1,7 @@
 FROM node:22-alpine
 
 WORKDIR /app
-RUN corepack enable
+RUN npm install -g pnpm@10.33.4
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
