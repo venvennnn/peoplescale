@@ -1,0 +1,8 @@
+id: mgnrega
+name: MGNREGA wages
+entitlement:
+  days: { compare: days_worked_vs_paid }
+payment_due_days: 15
+short_threshold: 0.10
+chain: [household, gram_panchayat, block, district]
+claim_source: muster_roll

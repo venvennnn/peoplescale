@@ -1,0 +1,60 @@
+{
+  "label": "Simulation, synthetic units",
+  "n_units": 200,
+  "tau": 0.3,
+  "prior": [
+    2.0,
+    6.0
+  ],
+  "epsilon": 0.02,
+  "seeds": [
+    0,
+    29
+  ],
+  "n_seeds": 30,
+  "budgets": [
+    200,
+    400,
+    600,
+    800,
+    1000,
+    1200,
+    1400,
+    1600,
+    1800,
+    2000
+  ],
+  "uniform": [
+    0.691,
+    0.71,
+    0.728,
+    0.735,
+    0.748,
+    0.76,
+    0.771,
+    0.785,
+    0.791,
+    0.793
+  ],
+  "apt": [
+    0.691,
+    0.732,
+    0.754,
+    0.772,
+    0.786,
+    0.802,
+    0.815,
+    0.825,
+    0.83,
+    0.837
+  ],
+  "headline": {
+    "apt_budget": 1200,
+    "apt_accuracy": 0.802,
+    "uniform_budget": 2000,
+    "uniform_accuracy": 0.793,
+    "fewer_calls": 0.4,
+    "text": "APT at 1,200 calls (80.2%) beats uniform at 2,000 (79.3%): 40% fewer calls."
+  },
+  "method": "Locatelli, Gutzeit & Carpentier 2016, APT index sqrt(n)*(|posterior mean - tau| + 0.02). Posterior is Beta(2+k, 6+n-k). One warm-up call per unit. Synthetic units, not the demo district."
+}

@@ -1,0 +1,7 @@
+id: pm_poshan
+name: PM POSHAN
+entitlement:
+  meals_per_week: { compare: register_vs_reported }
+short_threshold: 0.10
+chain: [household, school, block, district]
+claim_source: school_register
