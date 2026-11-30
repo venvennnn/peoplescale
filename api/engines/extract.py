@@ -176,8 +176,16 @@ MEMBER_RE = re.compile(
     re.IGNORECASE,
 )
 KILO_RE = r"(?:kilogram|kilo|kg|किलो)"
+# Speech-to-text drops the hyphen in "barah-terah", so "barah terah" and
+# "12 13" have to be ranges too. A bare space is only kept when the two
+# numbers are a small ascending gap; see _plausible_range.
 PAIR_RE = re.compile(
-    NUMBER_RE + r"\s*[-–—]\s*" + NUMBER_RE + r"(?:\s*" + KILO_RE + r")?",
+    NUMBER_RE
+    + r"(?P<sep>\s*[-–—]\s*|\s+(?:se|से|to|ya|या|aur|और)\s+|\s+)"
+    + NUMBER_RE
+    + r"(?:\s*"
+    + KILO_RE
+    + r")?",
     re.IGNORECASE,
 )
 LAG_RE = re.compile(
@@ -200,7 +208,9 @@ AADHA_RE = re.compile(
 CARD_AAY_RE = re.compile(r"antyodaya|\bAAY\b|अंत्योदय", re.IGNORECASE)
 CARD_PHH_RE = re.compile(r"\bPHH\b|priority household|प्राथमिक", re.IGNORECASE)
 FULL_RE = re.compile(
-    r"poora\s+mila|pura\s+mila|पूरा\s+मिला|sab\s+mila|full\s+mila|poora\s+ration|pura\s+ration",
+    r"(?:poora|pura|पूरा|पूरी)(?:\s+\S+){0,3}?\s+(?:mila|मिला|मिली)"
+    r"|sab\s+mila|सब\s+मिला|full\s+mila"
+    r"|poora\s+ration|pura\s+ration|पूरा\s+राशन",
     re.IGNORECASE,
 )
 
@@ -272,6 +282,18 @@ def _numbers_in(chunk: str) -> list[tuple[float, str]]:
     return found
 
 
+def _plausible_range(lo: float, hi: float, sep: str) -> bool:
+    """A hyphen is always a range. A space or joining word is one only when
+    the first number is smaller and the gap is at most 5 kg.
+
+    That keeps "barah terah" and "12 se 13" as [12, 13], and leaves
+    "4 20 किलो" as a single quantity of 20.
+    """
+    if re.search(r"[-–—]", sep):
+        return True
+    return lo < hi and (hi - lo) <= 5
+
+
 def _kilo_near(text: str, start: int, end: int, window: int = 16) -> bool:
     left = max(0, start - window)
     right = min(len(text), end + window)
@@ -324,6 +346,8 @@ def parse_ration_rules(transcript: str) -> RationExtraction:
         for pair in PAIR_RE.finditer(text):
             nums = _numbers_in(pair.group(0))
             if len(nums) < 2:
+                continue
+            if not _plausible_range(nums[0][0], nums[1][0], pair.group("sep")):
                 continue
             if not _kilo_near(text, pair.start(), pair.end()) and not re.search(
                 KILO_RE, pair.group(0), flags=re.IGNORECASE
