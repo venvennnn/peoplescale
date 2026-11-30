@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  --bg: #0b0e0d;
-  --surface: #111614;
-  --line: #23302b;
-  --ink: #ecefea;
-  --secondary: #b8c2bc;
-  --muted: #9aa59f;
-  --saffron: #ff9f43;
-  --cyan: #5cc8e8;
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --line: #c5d1cb;
+  --ink: #141816;
+  --secondary: #3a4741;
+  --muted: #4e5c55;
+  --saffron: #b45309;
+  --cyan: #0c6478;
 }
 
 * { box-sizing: border-box; }
@@ -38,9 +38,10 @@ h1, h2, h3, h4, .display {
 .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
 
 .grid-bg {
+  background-color: #ffffff;
   background-image:
-    linear-gradient(rgba(236, 239, 234, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(236, 239, 234, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(20, 24, 22, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 24, 22, 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -66,15 +67,15 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 
 .btn-saffron { background: #ff9f43; color: #140b02; }
 .btn-saffron:hover { background: #ffc48a; }
-.btn-ghost { border-color: #23302b; }
-.btn-ghost:hover { border-color: #5cc8e8; }
-.btn-danger { border-color: #ff9f43; color: #ff9f43; }
-.btn-danger:hover { background: #2a1a0c; }
+.btn-ghost { border-color: #c5d1cb; color: #141816; }
+.btn-ghost:hover { border-color: #0c6478; }
+.btn-danger { border-color: #b45309; color: #9a4308; }
+.btn-danger:hover { background: #fff4ea; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .card {
-  background: #111614;
-  border: 1px solid #23302b;
+  background: #ffffff;
+  border: 1px solid #c5d1cb;
 }
 
 .eyebrow {
@@ -82,7 +83,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #9aa59f;
+  color: #4a5852;
 }
 
 .badge-synthetic {
@@ -100,10 +101,15 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 }
 
 .handset {
-  background: #0b0e0d;
-  border: 1px solid #23302b;
+  background: #ffffff;
+  border: 1px solid #c5d1cb;
   border-radius: 36px;
-  box-shadow: inset 0 0 0 8px #111614;
+  box-shadow: inset 0 0 0 8px #f4f6f5;
+}
+
+.band {
+  background: #ff9f43;
+  color: #140b02;
 }
 
 @keyframes pulse-ring {

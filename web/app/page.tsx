@@ -150,7 +150,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="bg-saffron text-onsaffron">
+      <section className="band">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.4fr_1fr_1fr] md:items-center">
           <p className="display text-2xl tracking-[-0.03em] md:text-3xl">
             An ePoS machine proves a thumb was pressed. PeopleScale proves the bag was full.
@@ -237,7 +237,7 @@ export default function LandingPage() {
               <p className="eyebrow">E5 · Spatial scan</p>
               <svg viewBox="0 0 220 80" className="mt-3 h-20 w-full" aria-hidden="true">
                 {[[30, 30], [58, 24], [46, 50], [120, 36], [150, 58], [180, 28]].map(([x, y]) => (
-                  <polygon key={`${x}-${y}`} points={`${x},${y - 10} ${x + 10},${y - 4} ${x + 10},${y + 8} ${x},${y + 14} ${x - 10},${y + 8} ${x - 10},${y - 4}`} fill="none" stroke="#9FE0F2" />
+                  <polygon key={`${x}-${y}`} points={`${x},${y - 10} ${x + 10},${y - 4} ${x + 10},${y + 8} ${x},${y + 14} ${x - 10},${y + 8} ${x - 10},${y - 4}`} fill="none" stroke="#0C6478" />
                 ))}
                 <circle cx="46" cy="36" r="28" fill="none" stroke="#FF9F43" strokeDasharray="3 3" />
               </svg>

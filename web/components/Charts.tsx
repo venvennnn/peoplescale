@@ -74,8 +74,8 @@ export function DensityChart({
       <path d={shadePath} fill="#FF9F43" opacity="0.18" />
       {priorLine && <path d={priorLine} fill="none" stroke="#5CC8E8" strokeDasharray="4 4" strokeWidth="1.5" />}
       <path d={line} fill="none" stroke="#FF9F43" strokeWidth="1.8" />
-      <line x1={tauX} x2={tauX} y1={8} y2={height} stroke="#ECEFEA" strokeOpacity="0.45" />
-      <text x={tauX + 4} y={14} fill="#9AA59F" fontSize="10" fontFamily="JetBrains Mono, monospace">
+      <line x1={tauX} x2={tauX} y1={8} y2={height} stroke="#141816" strokeOpacity="0.45" />
+      <text x={tauX + 4} y={14} fill="#4E5C55" fontSize="10" fontFamily="JetBrains Mono, monospace">
         τ {pct(tau, 0)}
       </text>
     </svg>
@@ -103,15 +103,15 @@ export function SimChart({ sim }: { sim: SimResults }) {
         const y = pad.t + tick * innerH;
         return (
           <g key={tick}>
-            <line x1={pad.l} x2={width - pad.r} y1={y} y2={y} stroke="#23302B" />
-            <text x={4} y={y + 4} fill="#9AA59F" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            <line x1={pad.l} x2={width - pad.r} y1={y} y2={y} stroke="#C5D1CB" />
+            <text x={4} y={y + 4} fill="#4E5C55" fontSize="10" fontFamily="JetBrains Mono, monospace">
               {pct(value, 0)}
             </text>
           </g>
         );
       })}
       {sim.budgets.filter((_, index) => index % 2 === 0).map((budget) => (
-        <text key={budget} x={xOf(budget)} y={height - 8} textAnchor="middle" fill="#9AA59F" fontSize="10" fontFamily="JetBrains Mono, monospace">
+          <text key={budget} x={xOf(budget)} y={height - 8} textAnchor="middle" fill="#4E5C55" fontSize="10" fontFamily="JetBrains Mono, monospace">
           {budget}
         </text>
       ))}

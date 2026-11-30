@@ -152,12 +152,12 @@ function DistrictSvg({
           points={block.polygon.map((point) => point.join(",")).join(" ")}
           fill={leakColor(block.pooled_rate)}
           fillOpacity="0.22"
-          stroke={outlined === block.id ? "#ECEFEA" : "#23302B"}
+          stroke={outlined === block.id ? "#141816" : "#C5D1CB"}
           strokeWidth={outlined === block.id ? 3 : 1.2}
         />
       ))}
       <path d="M20 250 C 140 230, 220 310, 340 300 S 420 430, 520 470 S 700 560, 880 590" fill="none" stroke="#5CC8E8" strokeOpacity="0.35" strokeWidth="10" />
-      <path d="M90 90 H820 M180 190 V560 M500 40 V600 M700 150 V500" fill="none" stroke="#23302B" strokeWidth="2" />
+      <path d="M90 90 H820 M180 190 V560 M500 40 V600 M700 150 V500" fill="none" stroke="#C5D1CB" strokeWidth="3" />
       {shops.map((shop) => {
         const depot = units.find((unit) => unit.id === shop.depot_id);
         if (!depot) return null;
@@ -169,7 +169,7 @@ function DistrictSvg({
             y1={depot.y}
             x2={shop.x}
             y2={shop.y}
-            stroke={hot ? "#FF9F43" : "#9FE0F2"}
+            stroke={hot ? "#C45E00" : "#3AA8C4"}
             strokeDasharray="6 5"
             strokeOpacity={hot ? 0.95 : 0.35}
             strokeWidth={hot ? 2 : 1.2}
@@ -179,7 +179,8 @@ function DistrictSvg({
       {center && cluster && (
         <g>
           <circle cx={center.x} cy={center.y} r={cluster.radius} fill="none" stroke="#FF9F43" strokeDasharray="7 5" />
-          <text x={center.x + 8} y={center.y - cluster.radius - 6} fill="#FFC48A" fontSize="14" fontFamily="JetBrains Mono, monospace">
+          <rect x={center.x + 6} y={center.y - cluster.radius - 22} width="118" height="18" fill="#FFFFFF" />
+          <text x={center.x + 8} y={center.y - cluster.radius - 8} fill="#9A4308" fontSize="14" fontFamily="JetBrains Mono, monospace">
             Scan p {cluster.p_value.toFixed(3)}
           </text>
         </g>
@@ -199,20 +200,20 @@ function Marker({ unit, active }: { unit: Unit; active: boolean }) {
 }
 
 function Icon({ type, color, active }: { type: string; color: string; active: boolean }) {
-  const stroke = active ? "#ECEFEA" : color;
+  const stroke = active ? "#141816" : color;
   if (type === "depot") {
-    return <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="2" width="18" height="18" rx="4" fill="#0B0E0D" stroke={stroke} strokeWidth="1.6" /></svg>;
+    return <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="2" width="18" height="18" rx="4" fill="#FFFFFF" stroke={stroke} strokeWidth="1.6" /></svg>;
   }
   if (type === "gram_panchayat") {
-    return <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 L20 19 H2 Z" fill="#0B0E0D" stroke={stroke} strokeWidth="1.6" /></svg>;
+    return <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 L20 19 H2 Z" fill="#FFFFFF" stroke={stroke} strokeWidth="1.6" /></svg>;
   }
   if (type === "bank_mitra") {
-    return <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 L20 11 L11 20 L2 11 Z" fill="#0B0E0D" stroke={stroke} strokeWidth="1.6" /></svg>;
+    return <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 L20 11 L11 20 L2 11 Z" fill="#FFFFFF" stroke={stroke} strokeWidth="1.6" /></svg>;
   }
   if (type === "school") {
-    return <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="3" y="3" width="16" height="16" fill="#0B0E0D" stroke={stroke} strokeWidth="1.6" /></svg>;
+    return <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="3" y="3" width="16" height="16" fill="#FFFFFF" stroke={stroke} strokeWidth="1.6" /></svg>;
   }
-  return <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="#0B0E0D" stroke={stroke} strokeWidth="1.6" /></svg>;
+  return <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="#FFFFFF" stroke={stroke} strokeWidth="1.6" /></svg>;
 }
 
 function Side({ unit, detail }: { unit: Unit | null; detail: UnitDetail | null }) {
@@ -236,7 +237,7 @@ function Side({ unit, detail }: { unit: Unit | null; detail: UnitDetail | null }
         <Cell k="Reported short" v={String(unit.k)} />
         <Cell k="P(leaks > 30%)" v={pct(unit.p_above, 0)} />
       </dl>
-      <div className="relative mt-4 h-3 bg-bg">
+      <div className="relative mt-4 h-3 bg-line">
         <span className="absolute bottom-0 top-0 w-px bg-ink" style={{ left: "30%" }} />
         <span className="absolute top-1/2 h-2 -translate-y-1/2" style={{ left: `${unit.ci_low * 100}%`, width: `${Math.max(1, (unit.ci_high - unit.ci_low) * 100)}%`, background: verdictColor(unit.verdict) }} />
       </div>

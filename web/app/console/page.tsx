@@ -207,7 +207,7 @@ function Bribe({ rr }: { rr: RR | null }) {
 
 function Interval({ shop, tau }: { shop: Unit; tau: number }) {
   return (
-    <span className="relative block h-3 bg-bg">
+    <span className="relative block h-3 bg-line">
       <span className="absolute bottom-0 top-0 w-px bg-ink" style={{ left: `${tau * 100}%` }} />
       <span
         className="absolute top-1/2 h-1.5 -translate-y-1/2"
@@ -217,7 +217,7 @@ function Interval({ shop, tau }: { shop: Unit; tau: number }) {
           background: verdictColor(shop.verdict),
         }}
       />
-      <span className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink" style={{ left: `${shop.mean * 100}%` }} />
+      <span className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink bg-white" style={{ left: `${shop.mean * 100}%` }} />
     </span>
   );
 }
@@ -293,7 +293,7 @@ function ExcuseBars({ counts }: { counts: { label: string; count: number }[] }) 
             <span>{item.label}</span>
             <span className="mono">{item.count}</span>
           </div>
-          <div className="mt-1 h-2 bg-bg">
+          <div className="mt-1 h-2 bg-line">
             <div className="h-2 bg-saffron" style={{ width: `${(item.count / max) * 100}%` }} />
           </div>
         </li>
@@ -366,8 +366,8 @@ function Callout({ cells, label }: { cells: { cx: number; cy: number }[]; label:
   const maxY = Math.max(...cells.map((c) => c.cy)) + 14;
   return (
     <g>
-      <rect x={minX} y={minY} width={maxX - minX} height={maxY - minY} fill="none" stroke="#ECEFEA" strokeDasharray="4 3" />
-      <text x={minX} y={minY - 4} fill="#ECEFEA" fontSize="11" fontFamily="JetBrains Mono, monospace">{label}</text>
+      <rect x={minX} y={minY} width={maxX - minX} height={maxY - minY} fill="none" stroke="#141816" strokeDasharray="4 3" />
+      <text x={minX} y={minY - 4} fill="#141816" fontSize="11" fontFamily="JetBrains Mono, monospace">{label}</text>
     </g>
   );
 }
