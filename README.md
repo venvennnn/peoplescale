@@ -14,13 +14,16 @@ Zero API keys is a supported mode. Speech uses the browser Web Speech API. Extra
 
 ### Docker
 
+No `.env` file and no API keys are required.
+
 ```bash
-cp .env.example .env
 docker compose up --build
 ```
 
-- Web: http://localhost:3000
+- Web: http://localhost:3000 (this is the app)
 - API: http://localhost:8000/api/health
+
+Health with no keys is `{"stt":"browser","llm":"rules"}`. To use Sarvam, Gemini, or OpenAI, copy `.env.example` to `.env`, fill the keys you have, and run the same command again.
 
 ### Without Docker
 
